@@ -1,1 +1,1 @@
-### Thanks to Wilba6582 for all the work he has done.
+### Thanks to Wilba6582 & the QMK team for all the work they have done.
