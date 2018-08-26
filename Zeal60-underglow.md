@@ -1,5 +1,5 @@
 # Adding underglow to the Zeal60
-**You can't use ACTION MACROS OR ACTION FUNCTIONS**
+**You can't use ACTION MACROS OR ACTION FUNCTIONS(*)**
 
 ![https://i.imgur.com/EcZ157zl.jpg](https://i.imgur.com/EcZ157zl.jpg)
 
@@ -28,8 +28,7 @@ Edit the `config.h` within ooms and edit line 41 to show the number of LED's you
 ```
 If you don't want to make any other changes, compile and flash.
 
-### If you have your own keymaps already. 
-
+## If you have your own keymaps already.   
 In your `config.h` add these lines.
 ```c
 #if !defined(NO_DEBUG) && !defined(CONSOLE_ENABLE)
@@ -65,6 +64,28 @@ If you don't have a `rules.mk` file make one and add.
 RGBLIGHT_ENABLE = yes         # Underglow light
 EXTRAFLAGS        += -flto    # gcc-avr flags 
 ```
+### (*)If your keymap doesn't use 4 layers and want ACTION MACROS or ACTION FUNCTIONS.
+Edit `RGBLED_NUM 31` to how many LED's you have installed.
+```c
+// Set up RGB underglow.
+#define RGB_DI_PIN B0          // The pin your RGB strip is wired to
+#define RGBLED_NUM 31          // Number of LEDs
+#define RGBLIGHT_ANIMATIONS    // Require for fancier stuff (not compatible with audio)
+#define RGBLIGHT_HUE_STEP 5    // How much each press of rgb_hue changes hue
+#define RGBLIGHT_SAT_STEP 10   // How much each press of rgb_sat changes sat
+#define RGBLIGHT_VAL_STEP 10   // How much each press of rgb_val changes val
+```
+I turned the brightness down you don't have too.
+```c
+// RGB underglow brightness (default 255)
+#define RGBLIGHT_LIMIT_VAL 200
+#define RGBLIGHT_EFFECT_BREATHE_MAX 200
+```
+If you don't have a `rules.mk` file make one and add.
+```c
+RGBLIGHT_ENABLE = yes         # Underglow light 
+```
+
 
 In your keymap file add keycodes (You need at-least `RGB_TOG` & `RGB_MOD`).
 
